@@ -1,0 +1,24 @@
+# Build artifacts and local environments
+build/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.o
+*.obj
+*.exe
+*.out
+*.res
+sat
+sat-basic
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Original data and personal reports stay local
+*.csv
+*.xlsx
+*.docx
+*.pdf
+figures/

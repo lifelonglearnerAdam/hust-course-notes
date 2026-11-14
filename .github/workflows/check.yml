@@ -1,0 +1,13 @@
+name: Check course records
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax, privacy, selected systems checks and tiny SAT cases
+        run: python3 tests/smoke.py
