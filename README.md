@@ -16,8 +16,11 @@
 | IB | [离散数学](IB/Discrete-Math/) | 图、计数、函数等练习 |
 | IB | [模式识别](IB/Pattern-Recognition/) | 干豆数据分类脚本，比较 KNN / 随机森林 / SVM |
 | IIA | [计算机系统基础](IIA/Computer-Systems/) | 位运算、存储、平均分与排序、链接实验 |
-| IIA | [数字逻辑](IIA/Digital-Logic/) | 卡诺图相关的小脚本 |
+| IIA | [数字逻辑](IIA/Digital-Logic/) | 卡诺图脚本、交通灯状态机与仿真自检 |
+| IIA | [算法设计与分析](IIA/Algorithms/) | 二分答案与贪心、棋盘分治，两份独立的 C++ 实现 |
 | IIA | [程序设计课设](IIA/SAT-Solver/) | C99 SAT 求解器与星形数独编码 |
+
+地球科学的互动作品[《缺页湾》](https://lifelonglearneradam.github.io/queyewan/)在[独立仓库](https://github.com/lifelonglearnerAdam/queyewan)展示，这里不重复收录课件和结课材料。
 
 `IA / IB / IIA` 是我本地使用的学期目录。CS:APP 等自学内容不等于在外校正式修课；课程名称和具体要求以学校当年的安排为准。
 

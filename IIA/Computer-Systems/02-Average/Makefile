@@ -1,6 +1,6 @@
 CC = gcc
 WARN = -Wall -Wextra
-SOURCES = grades.c average.s main.c
+SOURCES = grades.c average.s main.c sort_variants.c
 
 .PHONY: all debug release run check
 all: debug

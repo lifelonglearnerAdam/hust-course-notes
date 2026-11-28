@@ -19,6 +19,8 @@ void exp2_average_unrolled(exp2_student *students, size_t count);
 /* 降序、同分保持原顺序；归并版分配临时数组失败时返回1且不改原数组。 */
 int exp2_sort_bubble(exp2_student *students, size_t count);
 int exp2_sort_merge(exp2_student *students, size_t count);
+int exp2_sort_binary_insertion(exp2_student *students, size_t count);
+int exp2_sort_counting(exp2_student *students, size_t count);
 int exp2_grades_demo(void);
 int exp2_grades_benchmark(void);
 

@@ -247,7 +247,7 @@ static int check_grades(void)
         assert(equal_records(work, expected, COUNT));
         functions[f](NULL, 0);
     }
-    sort_function sorts[] = {exp2_sort_bubble, exp2_sort_merge};
+    sort_function sorts[] = {exp2_sort_bubble, exp2_sort_merge, exp2_sort_binary_insertion, exp2_sort_counting};
     for (int shape = 0; shape < 4; ++shape) {
         for (size_t i = 0; i < COUNT; ++i) {
             input[i].average = shape == 0 ? (short)((i * 17) % 11) :
@@ -263,7 +263,7 @@ static int check_grades(void)
             }
             expected[j] = value;
         }
-        for (int f = 0; f < 2; ++f) {
+        for (size_t f = 0; f < sizeof(sorts) / sizeof(sorts[0]); ++f) {
             memcpy(work, input, sizeof(input));
             assert(sorts[f](work, COUNT) == 0);
             assert(equal_records(work, expected, COUNT));
