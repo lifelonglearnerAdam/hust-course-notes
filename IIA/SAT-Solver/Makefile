@@ -7,7 +7,7 @@ TARGET  = sat
 # Windows 可执行程序（需安装 mingw-w64 交叉编译器）
 WINCC   = x86_64-w64-mingw32-gcc
 
-.PHONY: all basic exe clean
+.PHONY: all basic check exe clean
 
 all: $(TARGET)
 
@@ -15,6 +15,9 @@ $(TARGET): $(SRCS) $(HEADERS)
 	$(CC) $(CFLAGS) -o $(TARGET) $(SRCS)
 
 basic: sat-basic
+
+check: all basic
+	python3 tests/check_models.py
 
 sat-basic: main.c cnfparser.c sudoku.c benchmarks/solver_dpll_basic.c $(HEADERS)
 	$(CC) $(CFLAGS) -I. -o $@ main.c cnfparser.c sudoku.c benchmarks/solver_dpll_basic.c
