@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="1480" viewBox="0 0 1580 1480">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="38" text-anchor="start" dominant-baseline="central" fill="#17212c">第2题（教材6.1） Mealy型状态图</text>
+<text x="70" y="115" font-family="Noto Sans CJK SC, sans-serif" font-size="28" text-anchor="start" dominant-baseline="central" fill="#17212c">圆内：当前状态 y1 y2；箭头标签：输入x1x2 / 输出Z。</text>
+<text x="70" y="160" font-family="Noto Sans CJK SC, sans-serif" font-size="25" text-anchor="start" dominant-baseline="central" fill="#17212c">逗号分隔的两个标签表示两种输入情况，共用同一根箭头。</text>
+<polyline points="370,440 155,440 155,250 440,250 440,370" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="432.4528821815862,354.76710754206607 440,370" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="447.5471178184138,354.76710754206607 440,370" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="300" y="210" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">00/1，10/0</text>
+<polyline points="503.2455532033676,410 1056.7544467966325,410" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1041.5215543386985,417.5471178184138 1056.7544467966325,410" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1041.5215543386985,402.4528821815862 1056.7544467966325,410" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="780" y="365" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">01/1，11/0</text>
+<polyline points="1190,1040 1405,1040 1405,1250 1120,1250 1120,1110" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1127.5471178184139,1125.232892457934 1120,1110" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1112.4528821815861,1125.232892457934 1120,1110" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1260" y="1300" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">00/0，10/0</text>
+<polyline points="1056.7544467966325,1070 503.2455532033676,1070" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="518.4784456613015,1062.4528821815861 503.2455532033676,1070" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="518.4784456613015,1077.5471178184139 503.2455532033676,1070" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="780" y="1120" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">01/0，11/0</text>
+<polyline points="1120,370 1120,250 1405,250 1405,440 1190,440" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1205.232892457934,432.4528821815862 1190,440" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1205.232892457934,447.5471178184138 1190,440" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1260" y="210" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">00/1，10/0</text>
+<polyline points="1120,510 1120,970" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1112.4528821815861,954.767107542066 1120,970" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1127.5471178184139,954.767107542066 1120,970" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1260" y="740" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">01/1</text>
+<polyline points="1056.7544467966325,470 503.2455532033676,470" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="518.4784456613015,462.4528821815862 503.2455532033676,470" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="518.4784456613015,477.5471178184138 503.2455532033676,470" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="780" y="520" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">11/0</text>
+<polyline points="440,1110 440,1250 155,1250 155,1040 370,1040" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="354.76710754206607,1047.5471178184139 370,1040" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="354.76710754206607,1032.4528821815861 370,1040" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="300" y="1300" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">00/0，10/0</text>
+<polyline points="440,970 440,510" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="447.5471178184138,525.232892457934 440,510" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="432.4528821815862,525.232892457934 440,510" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="300" y="740" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">01/0</text>
+<polyline points="503.2455532033676,1010 1056.7544467966325,1010" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1041.5215543386985,1017.5471178184139 1056.7544467966325,1010" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1041.5215543386985,1002.4528821815861 1056.7544467966325,1010" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="780" y="960" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#17212c">11/0</text>
+<circle cx="440" cy="440" r="70" fill="white" stroke="#17212c" stroke-width="2"/>
+<text x="440" y="440" font-family="Noto Sans CJK SC, sans-serif" font-size="40" text-anchor="middle" dominant-baseline="central" fill="#17212c">00</text>
+<circle cx="1120" cy="440" r="70" fill="white" stroke="#17212c" stroke-width="2"/>
+<text x="1120" y="440" font-family="Noto Sans CJK SC, sans-serif" font-size="40" text-anchor="middle" dominant-baseline="central" fill="#17212c">10</text>
+<circle cx="1120" cy="1040" r="70" fill="white" stroke="#17212c" stroke-width="2"/>
+<text x="1120" y="1040" font-family="Noto Sans CJK SC, sans-serif" font-size="40" text-anchor="middle" dominant-baseline="central" fill="#17212c">01</text>
+<circle cx="440" cy="1040" r="70" fill="white" stroke="#17212c" stroke-width="2"/>
+<text x="440" y="1040" font-family="Noto Sans CJK SC, sans-serif" font-size="40" text-anchor="middle" dominant-baseline="central" fill="#17212c">11</text>
+<text x="70" y="1390" font-family="Noto Sans CJK SC, sans-serif" font-size="25" text-anchor="start" dominant-baseline="central" fill="#17212c">注意：状态始终写成y1y2；解释模4计数值时，以y2为高位、y1为低位。</text>
+<text x="70" y="1440" font-family="Noto Sans CJK SC, sans-serif" font-size="24" text-anchor="start" dominant-baseline="central" fill="#17212c">已逐项核对4种状态×4种输入，共16种组合；每个状态的4种输入均有对应箭头。</text>
+</svg>

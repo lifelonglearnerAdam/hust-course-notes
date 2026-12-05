@@ -18,6 +18,10 @@ sat-basic
 Thumbs.db
 # Original data and personal reports stay local
 *.csv
+# Six hand-made rows for the two introductory pandas notebooks.
+!/IIA/Intro-ML/rooms-demo.csv
+.ipynb_checkpoints/
+IIA/Digital-Logic/diagrams/*.png
 *.xlsx
 *.docx
 *.pdf

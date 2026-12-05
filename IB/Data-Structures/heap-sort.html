@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heap Sort Visualization</title>
+<link rel="icon" href="data:,">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    background: #ffffff;
+    color: #212121;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 24px;
+  }
+  h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 24px; }
+
+  .config-bar {
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 20px;
+    padding: 16px 24px;
+    background: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .config-bar label {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #424242;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .config-bar input[type="number"] {
+    width: 80px;
+    padding: 6px 10px;
+    font-size: 1.15rem;
+    border: 1px solid #bdbdbd;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .config-bar button {
+    padding: 8px 24px;
+    border: 1px solid #1976d2;
+    border-radius: 6px;
+    background: #1976d2;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .config-bar button:hover { background: #1565c0; }
+
+  .viz-area {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .tree-panel {
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .array-panel {
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .array-panel h3 { font-size: 1.15rem; color: #757575; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  #tree-svg { width: 100%; height: 100%; }
+
+  .tree-node { transition: fill 0.3s, stroke 0.3s; }
+  .tree-node.comparing { stroke: #2196f3; stroke-width: 3; }
+  .tree-node.swapping { fill: #fff3e0; stroke: #ff9800; stroke-width: 3; }
+  .tree-node.sorted { fill: #e8f5e9; stroke: #4caf50; }
+  .tree-edge { transition: stroke 0.3s; }
+
+  .array-cells {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .array-cell {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    background: #e3f2fd;
+    font-size: 1.3rem;
+    font-weight: 700;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .array-cell .index { font-size: 0.85rem; color: #9e9e9e; font-weight: 400; }
+
+  .status-bar {
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 16px;
+    padding: 16px 24px;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.15rem;
+  }
+  .status-bar .phase { font-weight: 700; color: #1976d2; }
+  .status-bar .description { color: #616161; }
+
+  .controls {
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .controls button {
+    padding: 10px 24px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .controls button:hover { background: #f5f5f5; border-color: #bdbdbd; }
+  .controls button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .controls button.primary { background: #1976d2; color: #fff; border-color: #1976d2; }
+  .controls button.primary:hover { background: #1565c0; }
+  .controls .step-counter { font-size: 1.05rem; color: #757575; margin-left: auto; }
+  .controls label {
+    font-size: 1.05rem;
+    color: #757575;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .controls input[type="range"] { width: 120px; }
+
+  .legend {
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 8px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    color: #757575;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid;
+  }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 1.6rem; }
+    .array-cell { width: 40px; height: 40px; font-size: 1rem; }
+    .controls { justify-content: center; }
+    .controls .step-counter { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <h1>Heap Sort Visualization</h1>
+
+  <div class="config-bar">
+    <label>Array size (n):
+      <input type="number" id="input-n" min="3" max="31" value="13">
+    </label>
+    <button id="btn-generate">Generate &amp; Sort</button>
+  </div>
+
+  <div class="viz-area">
+    <div class="tree-panel">
+      <svg id="tree-svg" viewBox="0 0 1100 420"></svg>
+    </div>
+    <div class="array-panel">
+      <h3>Array</h3>
+      <div class="array-cells" id="array-cells"></div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <span class="phase" id="phase-label">Ready</span>
+    <span class="description" id="step-description">Set array size and click "Generate & Sort" to begin</span>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="btn-prev" disabled>&#9664; Prev</button>
+    <button class="primary" id="btn-next">Next &#9654;</button>
+    <button id="btn-auto">Auto-play</button>
+    <button id="btn-reset">Reset</button>
+    <label>Speed:
+      <input type="range" id="speed-slider" min="0.5" max="4" step="0.25" value="1.5">
+    </label>
+    <span class="step-counter" id="step-counter">Step 0 / 0</span>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-color" style="background:#e3f2fd; border-color:#90caf9;"></div>
+      <span>Normal</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background:#e3f2fd; border-color:#2196f3; border-width:3px;"></div>
+      <span>Comparing</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background:#fff3e0; border-color:#ff9800; border-width:3px;"></div>
+      <span>Swapping</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background:#e8f5e9; border-color:#4caf50;"></div>
+      <span>Sorted</span>
+    </div>
+  </div>
+
+<script>
+// --- Tree layout ---
+function treeLayout(n) {
+  const positions = [];
+  const levels = Math.ceil(Math.log2(n + 1));
+  const svgW = 1100, svgH = 420;
+  const levelH = svgH / (levels + 1);
+
+  for (let i = 0; i < n; i++) {
+    const level = Math.floor(Math.log2(i + 1));
+    const posInLevel = i - (Math.pow(2, level) - 1);
+    const nodesInLevel = Math.pow(2, level);
+    const y = levelH * (level + 1);
+    const levelW = svgW - 120;
+    const spacing = levelW / (nodesInLevel + 1);
+    const x = 60 + spacing * (posInLevel + 1);
+    positions.push({ x, y });
+  }
+  return positions;
+}
+
+// --- SVG rendering ---
+function renderTree(svg, arr, positions, highlights) {
+  const radius = 26;
+  svg.innerHTML = '';
+
+  // Draw edges
+  for (let i = 1; i < arr.length; i++) {
+    const parent = Math.floor((i - 1) / 2);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', positions[parent].x);
+    line.setAttribute('y1', positions[parent].y);
+    line.setAttribute('x2', positions[i].x);
+    line.setAttribute('y2', positions[i].y);
+    line.setAttribute('stroke', '#e0e0e0');
+    line.setAttribute('stroke-width', '2');
+    line.classList.add('tree-edge');
+    svg.appendChild(line);
+  }
+
+  // Draw nodes
+  for (let i = 0; i < arr.length; i++) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', positions[i].x);
+    circle.setAttribute('cy', positions[i].y);
+    circle.setAttribute('r', radius);
+    circle.setAttribute('fill', '#e3f2fd');
+    circle.setAttribute('stroke', '#e0e0e0');
+    circle.setAttribute('stroke-width', '2');
+    circle.classList.add('tree-node');
+
+    if (highlights.comparing && highlights.comparing.includes(i)) {
+      circle.classList.add('comparing');
+    }
+    if (highlights.swapping && highlights.swapping.includes(i)) {
+      circle.classList.add('swapping');
+    }
+    if (highlights.sorted && highlights.sorted.has(i)) {
+      circle.classList.add('sorted');
+    }
+
+    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    text.setAttribute('x', positions[i].x);
+    text.setAttribute('y', positions[i].y + 6);
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('font-size', '20');
+    text.setAttribute('font-weight', '700');
+    text.setAttribute('fill', '#212121');
+    text.textContent = arr[i];
+
+    g.appendChild(circle);
+    g.appendChild(text);
+    svg.appendChild(g);
+  }
+}
+
+// --- Array rendering ---
+function renderArray(container, arr, highlights) {
+  container.innerHTML = '';
+  for (let i = 0; i < arr.length; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'array-cell';
+    cell.innerHTML = `<span class="index">${i}</span><span>${arr[i]}</span>`;
+
+    if (highlights.comparing && highlights.comparing.includes(i)) {
+      cell.style.borderColor = '#2196f3';
+      cell.style.background = '#e3f2fd';
+    }
+    if (highlights.swapping && highlights.swapping.includes(i)) {
+      cell.style.borderColor = '#ff9800';
+      cell.style.background = '#fff3e0';
+    }
+    if (highlights.sorted && highlights.sorted.has(i)) {
+      cell.style.borderColor = '#4caf50';
+      cell.style.background = '#e8f5e9';
+    }
+
+    container.appendChild(cell);
+  }
+}
+
+// --- Heap sort with snapshot recording ---
+function generateHeapSortSteps(inputArr) {
+  const arr = [...inputArr];
+  const n = arr.length;
+  const steps = [];
+  const sorted = new Set();
+
+  function record(comparing, swapping, description, phase) {
+    steps.push({
+      arr: [...arr],
+      comparing: comparing || [],
+      swapping: swapping || [],
+      sorted: new Set(sorted),
+      description,
+      phase
+    });
+  }
+
+  record(null, null, 'Starting array', 'Ready');
+
+  function siftDown(size, i, phase) {
+    while (true) {
+      let largest = i;
+      const left = 2 * i + 1;
+      const right = 2 * i + 2;
+
+      if (left < size) {
+        record([i, left], null, `Comparing index ${i} (${arr[i]}) with left child index ${left} (${arr[left]})`, phase);
+        if (arr[left] > arr[largest]) largest = left;
+      }
+      if (right < size) {
+        record([largest, right], null, `Comparing candidate ${largest} (${arr[largest]}) with right child index ${right} (${arr[right]})`, phase);
+        if (arr[right] > arr[largest]) largest = right;
+      }
+
+      if (largest !== i) {
+        record(null, [i, largest], `Swapping index ${i} (${arr[i]}) with index ${largest} (${arr[largest]})`, phase);
+        [arr[i], arr[largest]] = [arr[largest], arr[i]];
+        record(null, null, `Swap complete`, phase);
+        i = largest;
+      } else {
+        record(null, null, `Heap property satisfied at index ${i}`, phase);
+        break;
+      }
+    }
+  }
+
+  // Phase 1: Build max-heap
+  record(null, null, 'Phase 1: Building max-heap (bottom-up)', 'Phase 1: Build Heap');
+  for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
+    siftDown(n, i, 'Phase 1: Build Heap');
+  }
+  record(null, null, 'Max-heap built successfully', 'Phase 1: Build Heap');
+
+  // Phase 2: Extract max
+  record(null, null, 'Phase 2: Extracting max elements', 'Phase 2: Extract Max');
+  for (let end = n - 1; end > 0; end--) {
+    record(null, [0, end], `Swapping root (${arr[0]}) with last unsorted (${arr[end]})`, 'Phase 2: Extract Max');
+    [arr[0], arr[end]] = [arr[end], arr[0]];
+    sorted.add(end);
+    record(null, null, `Index ${end} (${arr[end]}) is now in final position`, 'Phase 2: Extract Max');
+    siftDown(end, 0, 'Phase 2: Extract Max');
+  }
+
+  sorted.add(0);
+  record(null, null, 'Sorting complete!', 'Done');
+
+  return steps;
+}
+
+// --- Visualizer ---
+class HeapSortVisualizer {
+  constructor() {
+    this.svg = document.getElementById('tree-svg');
+    this.arrayContainer = document.getElementById('array-cells');
+    this.phaseLabel = document.getElementById('phase-label');
+    this.description = document.getElementById('step-description');
+    this.stepCounter = document.getElementById('step-counter');
+    this.btnPrev = document.getElementById('btn-prev');
+    this.btnNext = document.getElementById('btn-next');
+    this.btnAuto = document.getElementById('btn-auto');
+    this.btnReset = document.getElementById('btn-reset');
+    this.btnGenerate = document.getElementById('btn-generate');
+    this.inputN = document.getElementById('input-n');
+    this.speedSlider = document.getElementById('speed-slider');
+
+    this.originalArr = [];
+    this.steps = [];
+    this.currentStep = 0;
+    this.autoPlayTimer = null;
+    this.isAutoPlaying = false;
+    this.arraySize = 15;
+    this.positions = [];
+
+    this.bindControls();
+    this.generate();
+  }
+
+  generateArray(n) {
+    const arr = [];
+    for (let i = 0; i < n; i++) {
+      arr.push(Math.floor(Math.random() * 90) + 10);
+    }
+    return arr;
+  }
+
+  generate() {
+    let n = parseInt(this.inputN.value);
+    if (isNaN(n) || n < 3) n = 3;
+    if (n > 31) n = 31;
+    this.inputN.value = n;
+    this.arraySize = n;
+
+    this.originalArr = this.generateArray(n);
+    this.positions = treeLayout(n);
+    this.steps = generateHeapSortSteps(this.originalArr);
+    this.currentStep = 0;
+    this.stopAutoPlay();
+    this.render();
+  }
+
+  bindControls() {
+    this.btnGenerate.onclick = () => this.generate();
+    this.btnNext.onclick = () => { this.stopAutoPlay(); this.stepForward(); };
+    this.btnPrev.onclick = () => { this.stopAutoPlay(); this.stepBackward(); };
+    this.btnAuto.onclick = () => this.toggleAutoPlay();
+    this.btnReset.onclick = () => { this.stopAutoPlay(); this.currentStep = 0; this.render(); };
+    this.inputN.onkeydown = (e) => { if (e.key === 'Enter') this.generate(); };
+  }
+
+  stepForward() {
+    if (this.currentStep < this.steps.length - 1) {
+      this.currentStep++;
+      this.render();
+    } else {
+      this.stopAutoPlay();
+    }
+  }
+
+  stepBackward() {
+    if (this.currentStep > 0) {
+      this.currentStep--;
+      this.render();
+    }
+  }
+
+  toggleAutoPlay() {
+    if (this.isAutoPlaying) {
+      this.stopAutoPlay();
+    } else {
+      this.startAutoPlay();
+    }
+  }
+
+  startAutoPlay() {
+    this.isAutoPlaying = true;
+    this.btnAuto.textContent = 'Pause';
+    const tick = () => {
+      if (this.currentStep >= this.steps.length - 1) {
+        this.stopAutoPlay();
+        return;
+      }
+      this.stepForward();
+      const speed = parseFloat(this.speedSlider.value);
+      this.autoPlayTimer = setTimeout(tick, 800 / speed);
+    };
+    tick();
+  }
+
+  stopAutoPlay() {
+    this.isAutoPlaying = false;
+    this.btnAuto.textContent = 'Auto-play';
+    if (this.autoPlayTimer) {
+      clearTimeout(this.autoPlayTimer);
+      this.autoPlayTimer = null;
+    }
+  }
+
+  render() {
+    const step = this.steps[this.currentStep];
+    if (!step) return;
+
+    renderTree(this.svg, step.arr, this.positions, {
+      comparing: step.comparing,
+      swapping: step.swapping,
+      sorted: step.sorted
+    });
+    renderArray(this.arrayContainer, step.arr, {
+      comparing: step.comparing,
+      swapping: step.swapping,
+      sorted: step.sorted
+    });
+    this.phaseLabel.textContent = step.phase;
+    this.description.textContent = step.description;
+    this.stepCounter.textContent = `Step ${this.currentStep} / ${this.steps.length - 1}`;
+    this.btnNext.disabled = this.currentStep >= this.steps.length - 1;
+    this.btnPrev.disabled = this.currentStep <= 0;
+  }
+}
+
+const visualizer = new HeapSortVisualizer();
+</script>
+</body>
+</html>

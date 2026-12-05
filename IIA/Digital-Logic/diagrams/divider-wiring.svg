@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1060" height="462" viewBox="0 0 1060 462" role="img" aria-labelledby="title desc">
+  <title id="title">6.25　模 2、4、6、8 可变分频器</title>
+  <desc id="desc">Textbook-style functional schematic. The 74290 block matches exercise 6.18 and one enabled section of the 74153 matches exercise 6.21. CP to CPA; QA to CPB; R0B high; R9A and R9B grounded. D0 receives QB, D1 receives QC, D2 receives the output of a two-input AND gate driven by QB and QC, and D3 receives QD. Crossing wires without a dot are not joined. The two branch dots in the data paths are for QB and QC. F is both the divided pulse output and the feedback to R0A. Both address inputs are shown at the top of the mux; the enable is stated in the caption as in the simplified textbook convention.</desc>
+  <defs>
+    <style>
+      .wire, .outline { fill: none; stroke: #181818; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: square; }
+      .outline { fill: white; stroke-width: 2; }
+      .label { font-family: 'Liberation Serif', 'Times New Roman', serif; font-size: 23px; fill: #151515; }
+      .part { font-family: 'Liberation Serif', 'Times New Roman', serif; font-size: 26px; fill: #151515; }
+      .sub { font-size: 15px; } .caption { font: 17px 'Noto Serif CJK SC', serif; fill: #232323; }
+    </style>
+    <marker id="out-arrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#181818"/></marker>
+    <path id="ground" class="wire" d="M-11 0H11 M-7 5H7 M-3 10H3"/>
+  </defs>
+  <rect width="1060" height="462" fill="white"/>
+
+  <!-- Data nets: D0=QB, D1=QC, D2=QB AND QC, D3=QD. -->
+  <path class="wire" d="M400 255V125H760 M312 255V182H760 M224 255V209H584V264H760"/>
+  <path class="wire" d="M636 125V212H650 M605 182V231H650 M694 222H760"/>
+  <rect x="650" y="197" width="44" height="49" class="outline"/>
+  <text x="672" y="230" class="label" text-anchor="middle">&amp;</text>
+  <g fill="#181818"><circle cx="636" cy="125" r="3.9"/><circle cx="605" cy="182" r="3.9"/></g>
+
+  <!-- QA-to-CPB loop, exactly as in the reference; crossings with other Q outputs have no dot. -->
+  <path class="wire" d="M488 255V233H130V299H153 M82 326H153"/>
+
+  <!-- Exactly the counter symbol/pin positions used in exercise 6.18. -->
+  <rect x="163" y="255" width="380" height="122" class="outline"/>
+  <circle cx="158" cy="299" r="5" class="outline"/><circle cx="158" cy="326" r="5" class="outline"/>
+  <g class="label" text-anchor="middle">
+    <text x="224" y="276">Q<tspan class="sub" dy="4">D</tspan></text><text x="312" y="276">Q<tspan class="sub" dy="4">C</tspan></text>
+    <text x="400" y="276">Q<tspan class="sub" dy="4">B</tspan></text><text x="488" y="276">Q<tspan class="sub" dy="4">A</tspan></text>
+    <text x="224" y="368">R<tspan class="sub" dy="4">0A</tspan></text><text x="312" y="368">R<tspan class="sub" dy="4">0B</tspan></text>
+    <text x="400" y="368">R<tspan class="sub" dy="4">9A</tspan></text><text x="488" y="368">R<tspan class="sub" dy="4">9B</tspan></text>
+  </g>
+  <g class="label"><text x="176" y="306">CP<tspan class="sub" dy="4">B</tspan></text><text x="176" y="333">CP<tspan class="sub" dy="4">A</tspan></text><text x="48" y="332" font-style="italic">CP</text></g>
+  <text x="358" y="325" class="part" text-anchor="middle">74290</text>
+
+  <!-- Only one 4:1 channel, drawn using the same top/left/right pins as exercise 6.21. -->
+  <rect x="760" y="92" width="142" height="200" class="outline"/>
+  <path class="wire" d="M805 66V92 M855 66V92"/>
+  <g class="label" text-anchor="middle">
+    <text x="805" y="55" font-style="italic">x<tspan class="sub" dy="4">0</tspan></text><text x="855" y="55" font-style="italic">x<tspan class="sub" dy="4">1</tspan></text>
+    <text x="805" y="111">A<tspan class="sub" dy="4">0</tspan></text><text x="855" y="111">A<tspan class="sub" dy="4">1</tspan></text>
+  </g>
+  <g class="label"><text x="767" y="132">D<tspan class="sub" dy="4">0</tspan></text><text x="767" y="189">D<tspan class="sub" dy="4">1</tspan></text><text x="767" y="229">D<tspan class="sub" dy="4">2</tspan></text><text x="767" y="271">D<tspan class="sub" dy="4">3</tspan></text></g>
+  <text x="838" y="171" class="part" text-anchor="middle">74153</text><text x="895" y="207" class="label" text-anchor="end">F</text>
+
+  <!-- F is a single output with a visible junction to the R0A feedback line. -->
+  <path class="wire" d="M902 200H982" marker-end="url(#out-arrow)"/>
+  <path class="wire" d="M940 200V425H224V377 M312 377V398 M400 377V393H488 M488 377V399"/>
+  <circle cx="940" cy="200" r="3.9" fill="#181818"/><circle cx="488" cy="393" r="3.6" fill="#181818"/>
+  <g transform="translate(488 399)"><use xlink:href="#ground"/></g>
+  <text x="991" y="205" class="label" font-style="italic">F</text><text x="312" y="415" class="label" text-anchor="middle">1</text>
+  <text x="530" y="454" class="caption" text-anchor="middle">74153 只用一组，低有效使能端接 0。　x₁x₀：00 → ÷2，01 → ÷4，10 → ÷6，11 → ÷8。</text>
+</svg>

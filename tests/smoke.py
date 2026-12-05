@@ -5,13 +5,14 @@ import ast
 from itertools import combinations
 import re
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 IGNORED = {'.git', 'build', '.venv', '__pycache__'}
 files = [p for p in ROOT.rglob('*') if p.is_file() and not any(part in IGNORED for part in p.parts)]
 for path in files:
-    if path.suffix.lower() not in {'.c', '.cpp', '.h', '.py', '.md', '.s', '.yml', '.java', '.circ'} and path.name != 'Makefile':
+    if path.suffix.lower() not in {'.c', '.cpp', '.h', '.hpp', '.py', '.md', '.s', '.yml', '.java', '.circ', '.html', '.svg', '.ipynb', '.properties', '.csv', '.tsv', '.txt'} and path.name != 'Makefile':
         continue
     text = path.read_text(encoding='utf-8')
     for pattern in (r'U2025\d{5,}', r'/(?:home|run/media)/[A-Za-z0-9_./-]+', r'-----BEGIN [A-Z ]*PRIVATE KEY-----', r'(?:ghp_|github_pat_)[A-Za-z0-9_]{20,}'):
@@ -20,6 +21,7 @@ for path in files:
     if path.suffix == '.py':
         ast.parse(text, filename=str(path))
 print('UTF-8, Python syntax and private-information checks: PASS')
+subprocess.run([sys.executable, str(ROOT / 'tests/course_resources.py')], check=True, timeout=100)
 
 for directory in ('01-Bits', '02-Average'):
     subprocess.run(['make', '-s', '-C', str(ROOT / 'IIA/Computer-Systems' / directory), 'check'], check=True, timeout=45, stdout=subprocess.DEVNULL)

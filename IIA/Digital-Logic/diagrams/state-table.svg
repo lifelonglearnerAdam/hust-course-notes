@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="820" viewBox="0 0 1580 820">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="55" font-family="Noto Sans CJK SC, sans-serif" font-size="38" text-anchor="start" dominant-baseline="central" fill="#17212c">第2题（教材6.1） 状态表</text>
+<text x="70" y="115" font-family="Noto Sans CJK SC, sans-serif" font-size="27" text-anchor="start" dominant-baseline="central" fill="#17212c">状态位序：y1 y2；输入位序：x1 x2。每格填写“下一状态 / 当前输出Z”。</text>
+<polyline points="70,180 70,655" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="350,180 350,655" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="640,180 640,655" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="930,180 930,655" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1220,180 1220,655" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1510,180 1510,655" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,180 1510,180" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,275 1510,275" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,370 1510,370" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,465 1510,465" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,560 1510,560" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="70,655 1510,655" fill="none" stroke="#17212c" stroke-width="2" stroke-linejoin="round"/>
+<text x="210.0" y="227.5" font-family="Noto Sans CJK SC, sans-serif" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#17212c">当前状态 y1 y2</text>
+<text x="495.0" y="227.5" font-family="Noto Sans CJK SC, sans-serif" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#17212c">输入 00</text>
+<text x="785.0" y="227.5" font-family="Noto Sans CJK SC, sans-serif" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#17212c">输入 01</text>
+<text x="1075.0" y="227.5" font-family="Noto Sans CJK SC, sans-serif" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#17212c">输入 10</text>
+<text x="1365.0" y="227.5" font-family="Noto Sans CJK SC, sans-serif" font-size="28" text-anchor="middle" dominant-baseline="central" fill="#17212c">输入 11</text>
+<text x="210.0" y="322.5" font-family="Noto Sans CJK SC, sans-serif" font-size="35" text-anchor="middle" dominant-baseline="central" fill="#17212c">00</text>
+<text x="495.0" y="322.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">00 / 1</text>
+<text x="785.0" y="322.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">10 / 1</text>
+<text x="1075.0" y="322.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">00 / 0</text>
+<text x="1365.0" y="322.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">10 / 0</text>
+<text x="210.0" y="417.5" font-family="Noto Sans CJK SC, sans-serif" font-size="35" text-anchor="middle" dominant-baseline="central" fill="#17212c">01</text>
+<text x="495.0" y="417.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">01 / 0</text>
+<text x="785.0" y="417.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">11 / 0</text>
+<text x="1075.0" y="417.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">01 / 0</text>
+<text x="1365.0" y="417.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">11 / 0</text>
+<text x="210.0" y="512.5" font-family="Noto Sans CJK SC, sans-serif" font-size="35" text-anchor="middle" dominant-baseline="central" fill="#17212c">10</text>
+<text x="495.0" y="512.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">10 / 1</text>
+<text x="785.0" y="512.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">01 / 1</text>
+<text x="1075.0" y="512.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">10 / 0</text>
+<text x="1365.0" y="512.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">00 / 0</text>
+<text x="210.0" y="607.5" font-family="Noto Sans CJK SC, sans-serif" font-size="35" text-anchor="middle" dominant-baseline="central" fill="#17212c">11</text>
+<text x="495.0" y="607.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">11 / 0</text>
+<text x="785.0" y="607.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">00 / 0</text>
+<text x="1075.0" y="607.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">11 / 0</text>
+<text x="1365.0" y="607.5" font-family="Noto Sans CJK SC, sans-serif" font-size="34" text-anchor="middle" dominant-baseline="central" fill="#17212c">01 / 0</text>
+<text x="70" y="710" font-family="Noto Sans CJK SC, sans-serif" font-size="28" text-anchor="start" dominant-baseline="central" fill="#17212c">T1 = x2     T2 = y1·x2·x1&#x27;     Z = x1&#x27;·y2&#x27;</text>
+<text x="70" y="765" font-family="Noto Sans CJK SC, sans-serif" font-size="25" text-anchor="start" dominant-baseline="central" fill="#17212c">说明：Z由该行的当前状态和当前输入计算；不是用下一状态计算。</text>
+</svg>

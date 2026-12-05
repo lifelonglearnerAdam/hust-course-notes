@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 345" width="1022" height="483" role="img" aria-labelledby="title desc">
+  <title id="title">74194 right-shift modulo-6 Johnson counter</title>
+  <desc id="desc">Set S1 to zero and S0 to one. Connect QC through an inverter to SR. Pulse the active-low clear input low, then keep it high. Clock the device on rising edges. QA, QB and QC are the three state outputs; QD is unused.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#176080"/></marker></defs>
+  <rect width="730" height="345" fill="white"/>
+  <g stroke="#263747" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="195" y="76" width="293" height="176" rx="5" fill="#f6f9fc"/>
+    <path d="M240 49V76 M287 49V76 M153 166H195 M153 205H195 M488 110H522 M488 141H522 M488 210H522"/>
+    <path d="M488 174H572V290H410" stroke="#176080"/>
+    <path d="M410 273L378 290L410 307Z" fill="white" stroke="#176080"/>
+    <circle cx="373" cy="290" r="5" fill="white" stroke="#176080"/>
+    <path d="M368 290H82V112H194" stroke="#176080" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1d2c38">
+    <g text-anchor="middle"><text x="240" y="39">0</text><text x="287" y="39">1</text><text x="240" y="101">S1</text><text x="287" y="101">S0</text><text x="342" y="178" font-weight="bold" font-size="24">74194</text><text x="391" y="329" fill="#176080">NOT</text></g>
+    <text x="208" y="118">SR</text><text x="208" y="172">CP</text><text x="208" y="211" style="text-decoration:overline">CLR</text>
+    <g text-anchor="end"><text x="147" y="172">Clock</text><text x="147" y="211" font-size="14">0 then 1</text><text x="478" y="116">QA</text><text x="478" y="147">QB</text><text x="478" y="180">QC</text><text x="478" y="216">QD</text></g>
+    <text x="530" y="216" font-size="14">unused</text>
+  </g>
+</svg>

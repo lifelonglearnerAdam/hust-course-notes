@@ -2,7 +2,9 @@
 
 - `solve_kmap.py`：四变量逻辑表达式化简的小脚本。
 - `gen_kmaps.py`：相关图示生成。
-- [交通灯仿真](traffic-light/)：Logisim 电路和读取实际灯、数码管信号的 Java 检查程序。
+- [交通灯仿真](traffic-light/)：Logisim 电路、键盘演示面板和读取灯脚与数码管信号的 Java 检查程序。
+- [电路图与绘图脚本](diagrams/)：BCD 加法器、Mealy 状态机、二位乘法器和可变分频器。
+- 四位无符号比较器：[布尔表达式](comparator/expressions.txt)和[全部 256 对输入的真值表](comparator/truth-table.tsv)。从最高位往下看，第一对不相等的位就能决定大小。
 
 先看脚本底部的示例输入。这里没有带上第三方芯片库、Logisim 安装包或教师题目原图。
 

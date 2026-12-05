@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="1510" viewBox="0 0 1580 1510">
+<rect width="100%" height="100%" fill="white"/>
+<text x="55" y="50" font-family="Noto Sans CJK SC, sans-serif" font-size="38" text-anchor="start" dominant-baseline="central" fill="#17212c">第5题：一位8421 BCD十进制加法器</text>
+<text x="55" y="105" font-family="Noto Sans CJK SC, sans-serif" font-size="25" text-anchor="start" dominant-baseline="central" fill="#17212c">逻辑功能图（非封装引脚图）。同名端子相连；四位总线按高位到低位排列。</text>
+<text x="55" y="160" font-family="Noto Sans CJK SC, sans-serif" font-size="30" text-anchor="start" dominant-baseline="central" fill="#17212c">① 先用第1个四位加法器做二进制相加</text>
+<rect x="525" y="205" width="430" height="255" fill="white" stroke="#17212c" stroke-width="3"/>
+<text x="740" y="285" font-family="Noto Sans CJK SC, sans-serif" font-size="27" text-anchor="middle" dominant-baseline="central" fill="#17212c">四位二进制并行加法器 ①</text>
+<text x="740" y="350" font-family="Noto Sans CJK SC, sans-serif" font-size="30" text-anchor="middle" dominant-baseline="central" fill="#17212c">A + B + Cin</text>
+<text x="65" y="245" font-family="Noto Sans CJK SC, sans-serif" font-size="27" text-anchor="start" dominant-baseline="central" fill="#17212c">A3 A2 A1 A0</text>
+<polyline points="360,245 525,245" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="540" y="245" font-family="Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="start" dominant-baseline="central" fill="#17212c">A[3:0]</text>
+<text x="65" y="325" font-family="Noto Sans CJK SC, sans-serif" font-size="27" text-anchor="start" dominant-baseline="central" fill="#17212c">B3 B2 B1 B0</text>
+<polyline points="360,325 525,325" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="540" y="325" font-family="Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="start" dominant-baseline="central" fill="#17212c">B[3:0]</text>
+<text x="65" y="415" font-family="Noto Sans CJK SC, sans-serif" font-size="27" text-anchor="start" dominant-baseline="central" fill="#17212c">Cin（低位来的进位）</text>
+<polyline points="360,415 525,415" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="540" y="415" font-family="Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="start" dominant-baseline="central" fill="#17212c">Cin</text>
+<text x="940" y="245" font-family="Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="end" dominant-baseline="central" fill="#17212c">S[3:0]</text>
+<text x="940" y="415" font-family="Noto Sans CJK SC, sans-serif" font-size="24" text-anchor="end" dominant-baseline="central" fill="#17212c">C4</text>
+<polyline points="955,245 1090,245" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1110" y="245" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">S3 S2 S1 S0</text>
+<text x="1110" y="285" font-family="Noto Sans CJK SC, sans-serif" font-size="24" text-anchor="start" dominant-baseline="central" fill="#485a6b">原始四位和</text>
+<polyline points="955,415 1090,415" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1110" y="415" font-family="Noto Sans CJK SC, sans-serif" font-size="26" text-anchor="start" dominant-baseline="central" fill="#17212c">C4：二进制进位</text>
+<polyline points="55,505 1525,505" fill="none" stroke="#bdc9d6" stroke-width="1" stroke-linejoin="round"/>
+<text x="55" y="550" font-family="Noto Sans CJK SC, sans-serif" font-size="30" text-anchor="start" dominant-baseline="central" fill="#17212c">② 判断是否需要修正：K = C4 + S3·S2 + S3·S1</text>
+<text x="55" y="595" font-family="Noto Sans CJK SC, sans-serif" font-size="24" text-anchor="start" dominant-baseline="central" fill="#485a6b">这里的 + 是逻辑“或”。K=1 表示原始总和已达到10。</text>
+<rect x="420" y="640" width="130" height="100" fill="white" stroke="#17212c" stroke-width="3"/>
+<text x="485" y="690" font-family="Noto Sans CJK SC, sans-serif" font-size="39" text-anchor="middle" dominant-baseline="central" fill="#17212c">&amp;</text>
+<text x="220" y="662" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">S3</text>
+<polyline points="285,662 420,662" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="220" y="718" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">S2</text>
+<polyline points="285,718 420,718" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="550,690 925,690" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<rect x="420" y="800" width="130" height="100" fill="white" stroke="#17212c" stroke-width="3"/>
+<text x="485" y="850" font-family="Noto Sans CJK SC, sans-serif" font-size="39" text-anchor="middle" dominant-baseline="central" fill="#17212c">&amp;</text>
+<text x="220" y="822" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">S3</text>
+<polyline points="285,822 420,822" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="220" y="878" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">S1</text>
+<polyline points="285,878 420,878" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="550,850 925,850" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<rect x="925" y="640" width="145" height="260" fill="white" stroke="#17212c" stroke-width="3"/>
+<text x="997" y="770" font-family="Noto Sans CJK SC, sans-serif" font-size="38" text-anchor="middle" dominant-baseline="central" fill="#17212c">≥1</text>
+<text x="785" y="770" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">C4</text>
+<polyline points="850,770 925,770" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1070,770 1200,770" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1220" y="770" font-family="Noto Sans CJK SC, sans-serif" font-size="37" text-anchor="start" dominant-baseline="central" fill="#17212c">K</text>
+<text x="1160" y="825" font-family="Noto Sans CJK SC, sans-serif" font-size="27" text-anchor="start" dominant-baseline="central" fill="#17212c">十进制进位</text>
+<text x="1160" y="865" font-family="Noto Sans CJK SC, sans-serif" font-size="27" text-anchor="start" dominant-baseline="central" fill="#17212c">也控制“加6”</text>
+<polyline points="55,945 1525,945" fill="none" stroke="#bdc9d6" stroke-width="1" stroke-linejoin="round"/>
+<text x="55" y="990" font-family="Noto Sans CJK SC, sans-serif" font-size="30" text-anchor="start" dominant-baseline="central" fill="#17212c">③ 用第2个四位加法器修正：K=0 加0000，K=1 加0110</text>
+<rect x="525" y="1055" width="430" height="275" fill="white" stroke="#17212c" stroke-width="3"/>
+<text x="740" y="1145" font-family="Noto Sans CJK SC, sans-serif" font-size="27" text-anchor="middle" dominant-baseline="central" fill="#17212c">四位二进制并行加法器 ②</text>
+<text x="740" y="1230" font-family="Noto Sans CJK SC, sans-serif" font-size="26" text-anchor="middle" dominant-baseline="central" fill="#17212c">原始四位和 + 修正数</text>
+<text x="150" y="1095" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">S3 S2 S1 S0</text>
+<polyline points="390,1095 525,1095" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="540" y="1095" font-family="Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="start" dominant-baseline="central" fill="#17212c">A[3:0]</text>
+<text x="150" y="1185" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">0    K    K    0</text>
+<polyline points="390,1185 525,1185" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="540" y="1185" font-family="Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="start" dominant-baseline="central" fill="#17212c">B[3:0]</text>
+<text x="150" y="1285" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">0</text>
+<polyline points="390,1285 525,1285" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="540" y="1285" font-family="Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="start" dominant-baseline="central" fill="#17212c">Cin</text>
+<text x="150" y="1230" font-family="Noto Sans CJK SC, sans-serif" font-size="23" text-anchor="start" dominant-baseline="central" fill="#485a6b">B3  B2  B1  B0</text>
+<text x="940" y="1095" font-family="Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="end" dominant-baseline="central" fill="#17212c">S[3:0]</text>
+<polyline points="955,1095 1090,1095" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1110" y="1095" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">T3 T2 T1 T0</text>
+<text x="1110" y="1140" font-family="Noto Sans CJK SC, sans-serif" font-size="24" text-anchor="start" dominant-baseline="central" fill="#17212c">个位：合法8421 BCD码</text>
+<text x="940" y="1285" font-family="Noto Sans CJK SC, sans-serif" font-size="24" text-anchor="end" dominant-baseline="central" fill="#17212c">C4</text>
+<polyline points="955,1285 1090,1285" fill="none" stroke="#17212c" stroke-width="3" stroke-linejoin="round"/>
+<text x="1110" y="1285" font-family="Noto Sans CJK SC, sans-serif" font-size="25" text-anchor="start" dominant-baseline="central" fill="#17212c">不作为十进制进位</text>
+<text x="55" y="1390" font-family="Noto Sans CJK SC, sans-serif" font-size="29" text-anchor="start" dominant-baseline="central" fill="#17212c">最终结果：十进制进位 = K；个位 = T3 T2 T1 T0。</text>
+<text x="55" y="1440" font-family="Noto Sans CJK SC, sans-serif" font-size="24" text-anchor="start" dominant-baseline="central" fill="#17212c">A、B各表示0～9；Cin取0或1。若本题不考虑低位进位，将第1个加法器Cin接0。</text>
+<text x="55" y="1480" font-family="Noto Sans CJK SC, sans-serif" font-size="24" text-anchor="start" dominant-baseline="central" fill="#17212c">注意：第2个加法器的二进制进位不能代替K；图中加法器②的Cin固定接0。</text>
+</svg>

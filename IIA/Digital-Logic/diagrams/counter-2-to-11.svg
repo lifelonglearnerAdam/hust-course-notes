@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 338" width="1020" height="507" role="img" aria-labelledby="title desc">
+  <title id="title">74193 up counter: 0010 through 1011</title>
+  <desc id="desc">Clock to CPU; CPD high and CLR low. Data inputs DCBA are 0010. QD and QC feed a NAND gate. Its output drives the active-low load input.</desc>
+  <rect width="680" height="338" fill="white"/>
+  <g fill="none" stroke="#253346" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="218" y="74" width="218" height="190" rx="4" fill="#f7f9fc"/>
+    <path d="M257 45V74 M302 45V74 M352 45V74 M397 45V74 M128 128H218 M128 172H218 M128 216H218 M436 206H464 M436 238H464"/>
+    <path d="M436 128H514 M436 172H514 M514 108H539 A42 42 0 0 1 539 192H514Z"/>
+    <circle cx="587" cy="150" r="6" fill="white"/>
+    <path d="M593 150H623V306H327V264" stroke="#146897"/>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1e293b">
+    <g text-anchor="middle">
+      <text x="257" y="37">0</text><text x="302" y="37">0</text><text x="352" y="37">1</text><text x="397" y="37">0</text>
+      <text x="257" y="98">D</text><text x="302" y="98">C</text><text x="352" y="98">B</text><text x="397" y="98">A</text>
+      <text x="327" y="181" font-size="23" font-weight="bold">74193</text>
+      <text x="327" y="247" style="text-decoration:overline">LD</text><text x="546" y="94" font-size="15">NAND</text>
+    </g>
+    <g text-anchor="end"><text x="119" y="134">Clock</text><text x="119" y="178">1</text><text x="119" y="222">0</text></g>
+    <text x="227" y="134">CPU</text><text x="227" y="178">CPD</text><text x="227" y="222">CLR</text>
+    <g text-anchor="end"><text x="426" y="134">QD</text><text x="426" y="178">QC</text><text x="426" y="212">QB</text><text x="426" y="244">QA</text></g>
+  </g>
+</svg>

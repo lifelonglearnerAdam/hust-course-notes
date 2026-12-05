@@ -8,4 +8,12 @@
 java -Djava.awt.headless=true -cp "$LOGISIM_JAR" Verify.java traffic-light.circ
 ```
 
-其中 `LOGISIM_JAR` 是本机 JAR 的路径。程序包含确定性的输入序列和固定种子的变化输入，失败以非零状态退出。只代表软件仿真检查；未作实物或交通工程验证。
+要动手切换输入，在有图形桌面的同一环境运行：
+
+```sh
+java -cp "$LOGISIM_JAR" KeyboardBoard.java traffic-light.circ labels.properties
+```
+
+按空格开始／暂停时钟；顶排数字键 1～4 分别切换 `H`、`MR`、`SR` 和 `Online`，Home 让电路图居中。键盘控制只在主电路窗口生效。
+
+`LOGISIM_JAR` 是本机兼容版本 JAR 的路径。前面的 `Verify.java` 是自动检查；程序包含确定性的输入序列和固定种子的变化输入，失败以非零状态退出。只代表软件仿真检查；未作实物或交通工程验证。
