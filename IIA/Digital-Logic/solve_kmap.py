@@ -1,7 +1,8 @@
-from itertools import combinations
+from functools import lru_cache
 
 
-def all_covers(minterms, n=4):
+def all_covers(minterms, n=4, dont_cares=()):
+    """Minimize product count, literals, then lexicographic order."""
     def combine(a, b):
         diff = 0
         pos = -1
@@ -13,9 +14,15 @@ def all_covers(minterms, n=4):
             return a[:pos] + "-" + a[pos + 1 :]
         return None
 
+    minterms = frozenset(minterms)
+    dont_cares = frozenset(dont_cares)
+    if minterms & dont_cares:
+        raise ValueError("A cell cannot be both required and optional")
+    if n < 1 or any(m < 0 or m >= 2**n for m in minterms | dont_cares):
+        raise ValueError("Minterms must fit the specified bit width")
     if not minterms:
         return None
-    terms = set(format(m, f"0{n}b") for m in minterms)
+    terms = {format(m, f"0{n}b") for m in minterms | dont_cares}
     primes = set()
     while True:
         used = set()
@@ -40,22 +47,24 @@ def all_covers(minterms, n=4):
         bits = format(m, f"0{n}b")
         return all(pb == "-" or pb == bb for pb, bb in zip(p, bits))
 
-    cover = {p: set(m for m in minterms if covers(p, m)) for p in primes}
-    best = None
-    for r in range(1, len(primes) + 1):
-        cands = []
-        for combo in combinations(primes, r):
-            cov = set()
-            for p in combo:
-                cov |= cover[p]
-            if cov >= set(minterms):
-                cost = sum(n - p.count("-") for p in combo)
-                cands.append((cost, combo, r))
-        if cands:
-            cands.sort(key=lambda x: (x[0], x[2], x[1]))
-            best = cands[0]
-            break
-    return best
+    cover = {p: {m for m in minterms if covers(p, m)} for p in primes}
+    choices = {m: [p for p in primes if m in cover[p]] for m in minterms}
+
+    @lru_cache(maxsize=None)
+    def best(remaining):
+        if not remaining:
+            return 0, 0, ()
+        # Every solution must cover this cell. Start with the fewest choices.
+        cell = min(remaining, key=lambda m: (len(choices[m]), m))
+        options = []
+        for prime in choices[cell]:
+            count, literals, terms = best(remaining - cover[prime])
+            cost = literals + n - prime.count("-")
+            options.append((count + 1, cost, tuple(sorted((*terms, prime)))))
+        return min(options)
+
+    count, cost, combo = best(minterms)
+    return cost, combo, count
 
 
 def decode(p):
@@ -79,28 +88,69 @@ def show(label, ms):
     print(f"{label}: nterms={r} lits={cost}  F={expr}  ms={sorted(ms)}")
 
 
-print("=== Q5(1) ===")
-m1 = [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15]
-show("SOP", m1)
-z1 = [i for i in range(16) if i not in m1]
-show("F' (for POS)", z1)
+def explain(ones, optional, width):
+    result = all_covers(ones, width, optional)
+    rows = width // 2
+    cols = width - rows
 
-print("=== Q5(2) ===")
-m2 = [1, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 15]
-show("SOP", m2)
-z2 = [i for i in range(16) if i not in m2]
-show("F' (for POS)", z2)
+    def gray(size):
+        return [format(i ^ (i >> 1), f'0{size}b') for i in range(1 << size)]
 
-print("=== Q6 ===")
-fixed1 = {0, 1, 2, 6, 8, 9, 13, 14}
-for a, b in [(0, 0), (0, 1), (1, 0), (1, 1)]:
-    ms = set(fixed1)
-    if b == 1:
-        ms.add(12)
-    if a == 1:
-        ms.add(10)
-    show(f"a={a},b={b}", ms)
+    print('Gray order; X = optional')
+    print('    ' + ' '.join(gray(cols)))
+    for row in gray(rows):
+        cells = [int(row + col, 2) for col in gray(cols)]
+        values = ['X' if m in optional else str(int(m in ones)) for m in cells]
+        print(f'{row:>2}  ' + ' '.join(x.center(cols) for x in values))
+    if not result:
+        print('F = 0')
+        return
+    cost, terms, count = result
+    print('F = ' + ' + '.join(map(decode, terms)))
+    print(f'{count} product terms, {cost} literals')
+    for term in terms:
+        group = [m for m in range(1 << width) if all(
+            ch in ('-', bit) for ch, bit in zip(term, format(m, f'0{width}b'))
+        )]
+        print(f'{term}  {decode(term)}  covers {group}')
 
-print("=== Q6 b=NOT a ===")
-show("a=0,b=1", fixed1 | {12})
-show("a=1,b=0", fixed1 | {10})
+
+def cli():
+    import argparse
+    parser = argparse.ArgumentParser(description='Explore a 2-4 variable Karnaugh map.')
+    parser.add_argument('--bits', type=int, choices=(2, 3, 4), default=4)
+    parser.add_argument('--ones', type=int, nargs='*', required=True)
+    parser.add_argument('--dc', type=int, nargs='*', default=[])
+    args = parser.parse_args()
+    try:
+        explain(set(args.ones), set(args.dc), args.bits)
+    except ValueError as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1:
+        cli()
+        sys.exit(0)
+    for i, ms in enumerate((
+        [0, 1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15],
+        [1, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 15],
+    ), 1):
+        print(f"=== Q5({i}) ===")
+        show("SOP", ms)
+        show("F' (for POS)", set(range(16)) - set(ms))
+
+    print("=== Q6 ===")
+    fixed1 = {0, 1, 2, 6, 8, 9, 13, 14}
+    for a, b in [(0, 0), (0, 1), (1, 0), (1, 1)]:
+        ms = set(fixed1)
+        if b == 1:
+            ms.add(12)
+        if a == 1:
+            ms.add(10)
+        show(f"a={a},b={b}", ms)
+
+    print("=== Q6 b=NOT a ===")
+    show("a=0,b=1", fixed1 | {12})
+    show("a=1,b=0", fixed1 | {10})
