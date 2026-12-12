@@ -22,6 +22,7 @@ for path in files:
         ast.parse(text, filename=str(path))
 print('UTF-8, Python syntax and private-information checks: PASS')
 subprocess.run([sys.executable, str(ROOT / 'tests/course_resources.py')], check=True, timeout=100)
+subprocess.run([sys.executable, str(ROOT / 'tests/check_kmap.py')], check=True, timeout=10)
 
 for directory in ('01-Bits', '02-Average'):
     subprocess.run(['make', '-s', '-C', str(ROOT / 'IIA/Computer-Systems' / directory), 'check'], check=True, timeout=45, stdout=subprocess.DEVNULL)
